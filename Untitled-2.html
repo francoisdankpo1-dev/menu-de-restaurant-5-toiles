@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIENVENU CHEZ AMOX IVRIVRI - Menu Digital 5 Étoiles</title>
+    <link href="https://cdn.jsdelivr.net/fontsource/css/playfair-display@latest/index.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/fontsource/css/lato@latest/index.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #b8941f;
+            --light-gold: #f4e4a6;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --light-gray: #3a3a3a;
+            --white: #e8e0d4;
+            --off-white: #c9b8a0;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+            color: var(--white);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Loading screen */
+        .loading-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--black); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 10000;
+            transition: opacity 0.8s ease;
+        }
+        .loading-screen.hidden { opacity: 0; pointer-events: none; }
+
+        .loader {
+            width: 70px; height: 70px; 
+            border: 3px solid var(--light-gray);
+            border-top-color: var(--gold); 
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .loading-screen p {
+            margin-top: 25px; font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; color: var(--gold); letter-spacing: 3px;
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Header */
+        .main-header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.85) 100%);
+            backdrop-filter: blur(15px); 
+            padding: 30px 20px; text-align: center;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.6rem;
+            color: var(--gold); 
+            text-transform: uppercase;
+            letter-spacing: 5px; 
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 0.95rem; color: var(--light-gold);
+            letter-spacing: 4px; text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            letter-spacing: 6px;
+            margin: 8px 0;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .table-info {
+            margin-top: 18px; padding: 12px 28px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+            border: 1px solid var(--gold);
+            border-radius: 30px; display: inline-block;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .table-number { 
+            font-size: 1rem; 
+            color: var(--off-white); 
+            letter-spacing: 2px;
+        }
+        .table-number strong { 
+            color: var(--gold); 
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        .category-nav {
+            display: flex; justify-content: center; gap: 12px;
+            padding: 22px 15px; 
+            background: linear-gradient(180deg, var(--dark-gray) 0%, rgba(26,26,26,0.95) 100%);
+            overflow-x: auto; scrollbar-width: none;
+            position: sticky; top: 160px; z-index: 999;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .category-nav::-webkit-scrollbar { display: none; }
+
+        .category-btn {
+            padding: 13px 28px; background: transparent;
+            border: 2px solid var(--light-gray); color: var(--white);
+            font-family: 'Lato', sans-serif; font-size: 0.95rem;
+            font-weight: 600; cursor: pointer; border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap; text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-btn:hover::before { left: 100%; }
+
+        .category-btn:hover {
+            border-color: var(--gold); color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border-color: var(--gold);
+            color: var(--black);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Menu content */
+        .menu-container {
+            max-width: 1300px; margin: 0 auto;
+            padding: 40px 25px 120px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-section { display: none; animation: fadeIn 0.6s ease; }
+        .menu-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.3rem;
+            color: var(--gold); 
+            text-align: center;
+            margin-bottom: 50px; 
+            position: relative; 
+            padding-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-title::before {
+            content: '✦';
+            display: block;
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .section-title::after {
+            content: ''; 
+            position: absolute; 
+            bottom: 0; left: 50%;
+            transform: translateX(-50%); 
+            width: 120px; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Menu items */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 35px;
+        }
+
+        .menu-item {
+            background: linear-gradient(145deg, var(--medium-gray) 0%, var(--dark-gray) 100%);
+            border-radius: 18px; overflow: hidden;
+            border: 1px solid var(--light-gray);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .menu-item:hover::before { opacity: 1; }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+        }
+
+        .item-image {
+            width: 100%; height: 220px;
+            overflow: hidden; position: relative;
+            background: var(--medium-gray);
+        }
+
+        .item-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,0.6));
+            pointer-events: none;
+        }
+
+        .item-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-item:hover .item-image img { transform: scale(1.12); }
+
+        .item-details { padding: 28px; }
+
+        .item-details h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; 
+            color: var(--gold);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            color: var(--off-white); 
+            font-size: 0.95rem;
+            line-height: 1.7; 
+            margin-bottom: 22px; 
+            opacity: 0.9;
+            min-height: 50px;
+        }
+
+        .item-footer {
+            display: flex; justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .price {
+            font-size: 1.5rem; 
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart {
+            padding: 11px 26px; 
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border: none; color: var(--black);
+            font-weight: 700; font-size: 0.9rem;
+            cursor: pointer; border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase; letter-spacing: 1.5px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .add-to-cart:hover {
+            background: linear-gradient(135deg, var(--dark-gold), var(--gold));
+            transform: scale(1.06);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .add-to-cart:active { transform: scale(0.95); }
+
+        /* Floating cart */
+        .cart-floating {
+            position: fixed; bottom: 30px; right: 30px;
+            z-index: 998;
+        }
+
+        .cart-toggle {
+            width: 75px; height: 75px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border: none;
+            cursor: pointer; position: relative;
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; align-items: center;
+            justify-content: center; font-size: 2.2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .cart-toggle:hover {
+            transform: scale(1.12);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.6);
+            animation: none;
+        }
+
+        .cart-count {
+            position: absolute; top: -5px; right: -5px;
+            background: var(--error); color: white;
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center;
+            justify-content: center; font-size: 0.95rem;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(220, 53, 69, 0.5);
+            border: 2px solid var(--black);
+        }
+
+        /* Cart modal */
+        .cart-modal {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px); z-index: 2000;
+        }
+
+        .cart-modal.show {
+            display: flex; justify-content: flex-end;
+        }
+
+        .cart-content {
+            width: 100%; max-width: 480px; height: 100%;
+            background: linear-gradient(180deg, var(--dark-gray) 0%, var(--black) 100%);
+            border-left: 2px solid var(--gold);
+            display: flex; flex-direction: column;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .cart-header {
+            padding: 28px; border-bottom: 2px solid var(--gold);
+            display: flex; justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.05), transparent);
+        }
+
+        .cart-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold); font-size: 1.9rem;
+            letter-spacing: 2px;
+        }
+
+        .close-cart {
+            background: none; border: 1px solid var(--light-gray); 
+            color: var(--white);
+            font-size: 1.5rem; cursor: pointer;
+            transition: all 0.3s; width: 42px; height: 42px;
+            display: flex; align-items: center;
+            justify-content: center; border-radius: 50%;
+        }
+
+        .close-cart:hover {
+            background: var(--gold); color: var(--black);
+            border-color: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1; overflow-y: auto; padding: 22px;
+        }
+
+        .empty-cart {
+            text-align: center; color: var(--off-white);
+            opacity: 0.6; font-size: 1.1rem; margin-top: 60px;
+            font-style: italic;
+        }
+
+        .cart-item {
+            background: linear-gradient(135deg, var(--medium-gray), rgba(42,42,42,0.5));
+            border-radius: 12px;
+            padding: 18px; margin-bottom: 15px;
+            border: 1px solid var(--light-gray);
+            animation: fadeIn 0.3s ease;
+            transition: all 0.3s;
+        }
+
+        .cart-item:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .cart-item-header {
+            display: flex; justify-content: space-between;
+            align-items: start; margin-bottom: 10px;
+        }
+
+        .cart-item-name {
+            font-weight: 600; color: var(--gold); flex: 1;
+            font-size: 1.05rem;
+        }
+
+        .remove-item {
+            background: none; border: none; color: var(--error);
+            font-size: 1.5rem; cursor: pointer; padding: 5px;
+            transition: all 0.3s;
+            line-height: 1;
+        }
+
+        .remove-item:hover { transform: scale(1.3); }
+
+        .cart-item-price {
+            color: var(--off-white); font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .quantity-controls {
+            display: flex; align-items: center;
+            gap: 12px; margin-top: 12px;
+        }
+
+        .qty-btn {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--light-gray);
+            border: 1px solid var(--gold);
+            color: var(--gold); font-size: 1.2rem;
+            cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .qty-btn:hover {
+            background: var(--gold); color: var(--black);
+            transform: scale(1.1);
+        }
+
+        .quantity {
+            font-weight: 700; min-width: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gold);
+        }
+
+        /* Cart summary */
+        .cart-summary {
+            padding: 28px; border-top: 2px solid var(--gold);
+            background: linear-gradient(180deg, var(--dark-gray), var(--black));
+        }
+
+        .total-row {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-bottom: 22px;
+            font-size: 1.3rem;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .total-amount {
+            font-weight: 700; color: var(--gold);
+            font-size: 1.7rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .special-request { margin-bottom: 22px; }
+
+        .special-request label {
+            display: block; margin-bottom: 10px;
+            color: var(--off-white); font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .special-request textarea {
+            width: 100%; min-height: 85px; padding: 14px;
+            background: var(--medium-gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 10px; color: var(--white);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem; resize: vertical;
+            transition: all 0.3s;
+        }
+
+        .special-request textarea:focus {
+            outline: none; border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .special-request textarea::placeholder {
+            color: rgba(201, 184, 160, 0.5);
+        }
+
+        .confirm-order {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border: none;
+            color: var(--black); font-size: 1.1rem;
+            font-weight: 700; cursor: pointer;
+            border-radius: 12px; transition: all 0.3s;
+            text-transform: uppercase; letter-spacing: 2.5px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .confirm-order:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--dark-gold), var(--gold));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .confirm-order:disabled {
+            opacity: 0.4; cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Confirmation modal */
+        .confirmation-modal {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px); z-index: 3000;
+            justify-content: center; align-items: center;
+        }
+
+        .confirmation-modal.show { display: flex; }
+
+        .confirmation-content {
+            background: linear-gradient(145deg, var(--dark-gray) 0%, var(--black) 100%);
+            border: 2px solid var(--gold); border-radius: 22px;
+            padding: 55px 45px; text-align: center;
+            max-width: 520px; width: 90%;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 175, 55, 0.2);
+            animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 90px; height: 90px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--success), #1e7e34);
+            color: white;
+            font-size: 3.2rem; display: flex;
+            align-items: center; justify-content: center;
+            margin: 0 auto 28px;
+            box-shadow: 0 8px 30px rgba(40, 167, 69, 0.5);
+            animation: bounceIn 0.6s ease 0.2s both;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .confirmation-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold); font-size: 2.1rem;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+        }
+
+        .confirmation-content p {
+            color: var(--off-white); margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .table-confirm, .order-number {
+            margin-top: 18px; padding: 18px;
+            background: var(--medium-gray);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .table-confirm strong, .order-number strong {
+            color: var(--gold); font-size: 1.4rem;
+            font-family: 'Playfair Display', serif;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .close-confirmation {
+            margin-top: 32px; padding: 14px 45px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border: none;
+            color: var(--black); font-size: 1rem;
+            font-weight: 700; cursor: pointer;
+            border-radius: 30px; transition: all 0.3s;
+            text-transform: uppercase; letter-spacing: 2px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .close-confirmation:hover {
+            background: linear-gradient(135deg, var(--dark-gold), var(--gold));
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo h1 { font-size: 1.7rem; letter-spacing: 2px; }
+            .tagline { font-size: 0.75rem; letter-spacing: 2px; }
+            .category-nav { top: 130px; padding: 15px 10px; gap: 8px; }
+            .category-btn { padding: 10px 18px; font-size: 0.85rem; }
+            .menu-items { grid-template-columns: 1fr; gap: 22px; }
+            .section-title { font-size: 1.7rem; }
+            .cart-content { max-width: 100%; }
+            .confirmation-content { padding: 35px 25px; }
+            .menu-container { padding: 30px 15px 100px; }
+        }
+
+        @media (max-width: 480px) {
+            .main-header { padding: 18px 12px; }
+            .logo h1 { font-size: 1.4rem; }
+            .item-details { padding: 18px; }
+            .item-details h3 { font-size: 1.25rem; }
+            .price { font-size: 1.3rem; }
+            .add-to-cart { padding: 9px 18px; font-size: 0.8rem; }
+            .cart-floating { bottom: 20px; right: 20px; }
+            .cart-toggle { width: 65px; height: 65px; font-size: 1.9rem; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-gray); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold), var(--dark-gold)); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--dark-gold); }
+    </style>
+</head>
+<body>
+    <!-- Loading screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <p>BIENVENU CHEZ AMOX</p>
+        <p style="font-size: 1rem; margin-top: 10px; letter-spacing: 5px;">IVRIVRI CHIKEN</p>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">
+            <h1>IVRIVRI CHIKEN</h1>
+            <div class="stars">★ ★ ★ ★ ★</div>
+            <p class="tagline">Restaurant Gastronomique</p>
+        </div>
+        <div class="table-info">
+            <span class="table-number">Table N° <strong id="current-table">--</strong></span>
+        </div>
+    </header>
+
+    <!-- Category navigation -->
+    <nav class="category-nav">
+        <button class="category-btn active" data-category="entrees">Entrées</button>
+        <button class="category-btn" data-category="plats">Plats Principaux</button>
+        <button class="category-btn" data-category="platsS">Plats Locaux</button>
+        <button class="category-btn" data-category="desserts">Desserts</button>
+        <button class="category-btn" data-category="boissons">Boissons</button>
+    </nav>
+
+
+                 
+        <!-- Plats Principaux -->
+        <section class="menu-section" id="plats">
+            <h2 class="section-title">Nos Plats Principaux</h2>
+            <div class="menu-items">
+               
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E001" alt="Riz au gras">
+                    </div>
+                    <div class="item-details">
+                        <h3>Riz au Gras</h3>
+                        <p class="description">Riz parfumé cuisiné dans un bouillon riche, garni de poulet tendre et de petits pois. Un plat généreux et savoureux.</p>
+                        <div class="item-footer">
+                            <span class="price">5 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E001', 'Riz au Gras', 5000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E002" alt="Poisson braisé et plantain">
+                    </div>
+                    <div class="item-details">
+                        <h3>Poisson Braisé & Plantain</h3>
+                        <p class="description">Plantain mûr frit accompagné d'un délicieux poisson braisé aux épices locales, servi avec une sauce pimentée maison.</p>
+                        <div class="item-footer">
+                            <span class="price">5 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E002', 'Poisson Braisé & Plantain', 5000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E003" alt="Attiéké et poulet maillot">
+                    </div>
+                    <div class="item-details">
+                        <h3>Attiéké & Poulet Maillot</h3>
+                        <p class="description">Attiéké traditionnel de grand-bassam garni de poulet maillot braisé, oignons frais et piment. Un classique ivoirien.</p>
+                        <div class="item-footer">
+                            <span class="price">3 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E003', 'Attiéké & Poulet Maillot', 3000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E004" alt="Spaghetti class">
+                    </div>
+                    <div class="item-details">
+                        <h3>Spaghetti Class</h3>
+                        <p class="description">Spaghetti sauce tomate relevée, viande hachée épicée et parmesan râpé. Un plat réconfortant à la mode africaine.</p>
+                        <div class="item-footer">
+                            <span class="price">2 500 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E004', 'Spaghetti Class', 2500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E005" alt="Burger maison">
+                    </div>
+                    <div class="item-details">
+                        <h3>Burger Maison</h3>
+                        <p class="description">Pain brioché moelleux, steak de viande hachée grillée, cheddar fondant, salade fraîche et sauce maison signature.</p>
+                        <div class="item-footer">
+                            <span class="price">2 500 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E005', 'Burger Maison', 2500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+<article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E006" alt="Salade au laiture ">
+                    </div>
+                    <div class="item-details">
+                        <h3>Salade au laiture</h3>
+                        <p class="description">Salade verte croquante,de la tomate juteuse,du conconbre frais,un peu d'oignon;le tout arrosé d'une vinaigrette legere au citron.</p>
+                        <div class="item-footer">
+                            <span class="price">3 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E006', 'Salade au laiture', 3000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+<article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E007" alt="Brochette de boeuf ">
+                    </div>
+                    <div class="item-details">
+                        <h3>brochette de boeuf</h3>
+                        <p class="description">viande de boeuf grille avec une saveu remarquable .</p>
+                        <div class="item-footer">
+                            <span class="price">3 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E007', 'Brochette de boeuf', 3000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+<article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-E008" alt="Pintade byciclete grillé lentement,peau croustillante servis avec le riz au gras et sauce tomate ">
+                    </div>
+                    <div class="item-details">
+                        <h3>Pintade grillée</h3>
+                        <p class="description">Pintade grillée lentement, peau croustillante, servie avec du riz au gras et sauce tomate.</p>
+                        <div class="item-footer">
+                            <span class="price">3 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('E008', 'Pintade grillée  ', 3000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+
+            </div>
+        </section>
+
+        <!-- Plats Locaux -->
+        <section class="menu-section" id="platsS">
+            <h2 class="section-title">Nos Plats Locaux</h2>
+            <div class="menu-items">
+                <article class="menu-item">
+                    <div class="item-image">
+
+<article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L001" alt="Akoumé et sauce adème">
+                    </div>
+                    <div class="item-details">
+                        <h3>Akoumé & Sauce Adème</h3>
+                        <p class="description">Pâte fine à base de farine de maïs, accompagnée d'une savoureuse sauce adème aux feuilles de gombo et poisson fumé.</p>
+                        <div class="item-footer">
+                            <span class="price">3 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L001', 'Akoumé & Sauce Adème', 3000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+             <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L002" alt="Ayimolou">
+                    </div>
+                    <div class="item-details">
+                        <h3>ayimolou </h3>
+                        <p class="description">Riz melangé avec sphaghetti, piment frais, oignons et tomate. Le plat emblématique du togo.</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L002', 'Ayimolou authentique', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L003" alt="Foutou igname">
+                    </div>
+                    <div class="item-details">
+                        <h3>Foutou igname & Sauce</h3>
+                        <p class="description">Foutou  à base de igname pilé , accompagné d'une sauce graine ou arachide traditionnelle.</p>
+                        <div class="item-footer">
+                            <span class="price">3 500 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L003', 'Foutou igname & Sauce', 3500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L004" alt="Djékoumé">
+                    </div>
+                    <div class="item-details">
+                        <h3>Djékoumé & cuisse de poulet</h3>
+                        <p class="description">patte de farine epicé a la tomate accompagné de cuisse de poulet .</p>
+                        <div class="item-footer">
+                            <span class="price">3 500 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L004', 'Djékoumé & cuisse de poulet', 3500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L005" alt="Koliko ">
+                    </div>
+                    <div class="item-details">
+                        <h3>Koliko </h3>
+                        <p class="description">igname frité avec tomates,piment et épices locales.</p>
+                        <div class="item-footer">
+                            <span class="price">2 500 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L005', 'Koliko', 2500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L006" alt="pinon ">
+                    </div>
+                    <div class="item-details">
+                        <h3>pinon </h3>
+                        <p class="description">farine du manioc melangé avec bouillont de tomate accompagne de cuisse de poulet .</p>
+                        <div class="item-footer">
+                            <span class="price">3 500 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L006', 'pinon', 3500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L008" alt="Khom ">
+                    </div>
+                    <div class="item-details">
+                        <h3>Khom </h3>
+                        <p class="description">Pate de maix fermenté accompagner de sauce de tomate et de poison torfier .</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L008', 'Khom', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                  <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L007" alt="Akoumè & adémè  ">
+                    </div>
+                    <div class="item-details">
+                        <h3> Akoumè & ademè</h3>
+                        <p class="description">patte de farine de mais accompagne de sauce de adémè  .</p>
+                        <div class="item-footer">
+                            <span class="price">4 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L007', 'Akoumè & adémè', 4000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-L009" alt="Ablo ">
+                    </div>
+                    <div class="item-details">
+                        <h3>Ablo </h3>
+                        <p class="description">farine de maix fermanté cuite a la vapeur accompagne de poisson frit .</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('L009', 'Ablo', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+        
+
+            </div>
+
+        </section>
+
+        <!-- Desserts -->
+        <section class="menu-section" id="desserts">
+            <h2 class="section-title">Nos Desserts</h2>
+            <div class="menu-items">
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D001" alt="Chocolat Noir">
+                    </div>
+                    <div class="item-details">
+                        <h3> Chocolat Noir</h3>
+                        <p class="description">Chocolat noir 70% à base de cacao , accompagné d'une glace vanille bourbon.</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D001', ' Chocolat Noir', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+               
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D002" alt="Jus de fruits frais">
+                    </div>
+                    <div class="item-details">
+                        <h3>Jus de Fruits Frais</h3>
+                        <p class="description"> jus pressés minute : mangue, orange, ananas, bissap ou gingembre. Fraîcheur et saveurs tropicales.</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D002', 'Jus de Fruits Frais', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D003" alt="Lait Vanille Local">
+                    </div>
+                    <div class="item-details">
+                        <h3>Lait Vanille Local</h3>
+                        <p class="description">Crème pâtissière onctueuse à la vanille locale.</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D003', 'Lait Vanille Local', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+ <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D004" alt="Jus locale de miss ketch">
+                    </div>
+                    <div class="item-details">
+                        <h3>Jus locale de miss ketch</h3>
+                        <p class="description">jus faite a base des fruits locaux  .</p>
+                        <div class="item-footer">
+                            <span class="price">3 500 FCFA / verre</span>
+                            <button class="add-to-cart" onclick="addToCart('D004', 'Jus locale de miss ketch', 3500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article
+
+                 <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D005" alt="Baignet">
+                    </div>
+                    <div class="item-details">
+                        <h3> Baignet</h3>
+                        <p class="description">Baignet croustillant garni de fromage .</p>
+                        <div class="item-footer">
+                            <span class="price">1 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D005', ' Baignet', 1000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D006" alt="Banane platin">
+                    </div>
+                    <div class="item-details">
+                        <h3> Banane platin</h3>
+                        <p class="description">Banane platin mûre et sucrée, parfaite pour un en-cas sain.</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D006', ' Banane platin', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+ <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D007" alt="Dèguè">
+                    </div>
+                    <div class="item-details">
+                        <h3> Dèguè</h3>
+                        <p class="description">Dèguè traditionnel préparé avec des ingrédients locaux et une touche de sucre.</p>
+                        <div class="item-footer">
+                            <span class="price">1 500 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D007', ' Dèguè', 1500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                 <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D008" alt="Tapioca au lait">
+                    </div>
+                    <div class="item-details">
+                        <h3>Tapioca au lait</h3>
+                        <p class="description">Tapioca au lait est un dessert , préparé avec amidon du manioc.</p>
+                        <div class="item-footer">
+                            <span class="price">2 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D008', ' Tapioca au lait', 2000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+ <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D009" alt="Klui klui">
+                    </div>
+                    <div class="item-details">
+                        <h3> Klui klui</h3>
+                        <p class="description">Klui klui, dessert traditionnel, préparé avec  farine de mais melanger avec arachide et du sucre .</p>
+                        <div class="item-footer">
+                            <span class="price">1 000 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D009', ' Klui klui', 1000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+ <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D010" alt="Jus  bissap">
+                    </div>
+                    <div class="item-details">
+                        <h3> Jus  bissap</h3>
+                        <p class="description">Jus  bissap est un rafraîchissement traditionnel, préparé à partir de fleurs de bissap.</p>
+                        <div class="item-footer">
+                            <span class="price">5 00 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D010', ' Jus  bissap', 500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+ <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-D011" alt="Jus de baobab">
+                    </div>
+                    <div class="item-details">
+                        <h3> Jus de baobab</h3>
+                        <p class="description">Jus de baobab est un jus rafraîchissant préparé à partir du fruits du baobab de baobab.</p>
+                        <div class="item-footer">
+                            <span class="price">5 00 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('D011', ' Jus de baobab', 500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+
+            </div>
+        </section>
+
+        <!-- Boissons -->
+        <section class="menu-section" id="boissons">
+            <h2 class="section-title">Nos Boissons</h2>
+            <div class="menu-items">
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-B001" alt="Champagne Muscador">
+                    </div>
+                    <div class="item-details">
+                        <h3>Champagne Muscador</h3>
+                        <p class="description">Cuvée prestige pétillante, notes délicates de fruits blancs et d'agrumes..</p>
+                        <div class="item-footer">
+                            <span class="price">5 000 FCFA / verre</span>
+                            <button class="add-to-cart" onclick="addToCart('B001', 'Champagne Muscador', 5000)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-B002" alt="Château de France">
+                    </div>
+                    <div class="item-details">
+                        <h3>Château de France</h3>
+                        <p class="description">Vin rouge français d'exception, arômes complexes et élégants de cassis, boisé et épices. .</p>
+                        <div class="item-footer">
+                            <span class="price">1 500 FCFA / verre</span>
+                            <button class="add-to-cart" onclick="addToCart('B002', 'Château de France', 1500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+               
+
+ <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-B003" alt="Canette BB">
+                    </div>
+                    <div class="item-details">
+                        <h3>Canette BB</h3>
+                        <p class="description">Canette de coktail de fruit, coca cola,fanta  (33CL).</p>
+                        <div class="item-footer">
+                            <span class="price">800 FCFA</span>
+                            <button class="add-to-cart" onclick="addToCart('B003', 'Canette BB', 800)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+  <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-B004" alt="Wisky">
+                    </div>
+                    <div class="item-details">
+                        <h3>Wisky</h3>
+                        <p class="description">Boisson alcoolisé d'exception, arômes complexes et élégants de cassis .</p>
+                        <div class="item-footer">
+                            <span class="price">5 500 FCFA / verre</span>
+                            <button class="add-to-cart" onclick="addToCart('B004', 'Wisky', 5500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+  <article class="menu-item">
+                    <div class="item-image">
+                        <img id="img-B005" alt="boisson locale">
+                    </div>
+                    <div class="item-details">
+                        <h3>Sodabi</h3>
+                        <p class="description">Vin blanc togolais d'exception d'ahépé,(1L) .</p>
+                        <div class="item-footer">
+                            <span class="price">1 500 FCFA / verre</span>
+                            <button class="add-to-cart" onclick="addToCart('B005', 'Boisson locale', 1500)">Ajouter</button>
+                        </div>
+                    </div>
+                </article>
+
+
+            </div>
+
+
+
+        </section>
+    </main>
+
+    <!-- Floating cart -->
+    <div class="cart-floating">
+        <button class="cart-toggle" onclick="toggleCart()">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="cartCount" style="display:none;">0</span>
+        </button>
+    </div>
+
+    <!-- Cart modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Votre Commande</h2>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Votre panier est vide</p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="total-row">
+                    <span>Total :</span>
+                    <span class="total-amount" id="totalAmount">0 FCFA</span>
+                </div>
+
+                <div class="special-request">
+                    <label for="notes">Demandes spéciales :</label>
+                    <textarea id="notes" placeholder="Allergies, préférences de cuisson, sans piment..."></textarea>
+                </div>
+
+                <button class="confirm-order" onclick="confirmOrder()" id="confirmBtn" disabled>
+                    Confirmer la commande
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation modal -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="confirmation-content">
+            <div class="success-icon">✓</div>
+            <h2>Commande Envoyée !</h2>
+            <p>Votre commande a été transmise à notre cuisine.</p>
+            <p style="opacity: 0.8; font-size: 0.95rem;">Merci de votre confiance.</p>
+            <div class="table-confirm">
+                Table
+                <strong id="confirmTable">--</strong>
+            </div>
+            <div class="order-number">
+                N° de commande
+                <strong id="orderNumber">--</strong>
+            </div>
+            <button class="close-confirmation" onclick="closeConfirmation()">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // AMOX IVRIVRI CHIKEN - Menu Digital 5★
+        // ============================================
+
+        let cart = [];
+        let currentTable = '';
+        let orderCounter = 1000;
+
+        // Image URLs (generated)
+        const imageUrls = {
+            'img-E001': 'https://i.postimg.cc/3wBB1Z0Y/Riz-au-gras.jpg',
+            'img-E002': 'https://i.postimg.cc/gJLKpbBp/poisson-braise.jpg',
+            'img-E003': 'https://i.postimg.cc/YSGFGfNt/atieke-poulet-mayo.jpg',
+            'img-E004': 'https://i.postimg.cc/wTqscd5n/spaghetti-class.jpg',
+            'img-E005': 'https://i.postimg.cc/k4P2VrgP/burger.jpg',
+            'img-E006':  'https://i.postimg.cc/3Jxd0FYr/salade-verte.jpg' ,
+
+            'img-L001': 'https://i.postimg.cc/kXRPH2yv/ayimolou.jpg SSSS',
+            'img-L002': 'https://i.postimg.cc/kXRPH2yv/ayimolou.jpg',
+            'img-L003': 'https://i.postimg.cc/4NvRGrr1/foufou.jpg',
+            'img-L004': 'https://i.postimg.cc/Prvn7CM2/djekoume.jpg',
+            'img-L005': 'https://i.postimg.cc/SNYbPnGg/koliko.jpg',
+
+            'img-L006': 'https://i.postimg.cc/tCK4y2hy/pinon.jpg',
+            'img-L007': 'https://i.postimg.cc/wvkDgxch/c1d32bd9eeade52dcc6e92a1c3738f21.jpg',
+
+            'img-D001': 'https://i.postimg.cc/wj0KyDxx/chocolat-noir.jpg',
+            'img-D002': 'https://i.postimg.cc/fRwnR8sn/jus-de-fruit.jpg',
+            'img-D003': 'https://i.postimg.cc/vmBJWDDr/lait-vanille.jpg',
+            'img-D004': 'https://i.postimg.cc/g0JCvrrj/miss-keth.jpg ',
+
+            'img-B001': 'https://i.postimg.cc/wBGSFHsk/champagne.jpg',
+            'img-B002': 'https://i.postimg.cc/j5ZCMMbd/images.jpg',
+            'img-B003': 'https://i.postimg.cc/VNV341bD/cannette-BB.jpg',
+            'img-B004': 'https://i.postimg.cc/HLhf3H7K/whisky.jpg',
+            'img-B005': 'https://i.postimg.cc/5ycDd3gp/Sodabi.jpg',
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set images
+            Object.keys(imageUrls).forEach(id => {
+                const img = document.getElementById(id);
+                if (img) img.src = imageUrls[id];
+            });
+
+            getTableNumber();
+
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 1800);
+
+            initializeEvents();
+        });
+
+        function getTableNumber() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const table = urlParams.get('table');
+
+            if (table) {
+                const tableRegex = /^[A-Z]?\d{1,3}$/i;
+                if (tableRegex.test(table)) {
+                    currentTable = table.toUpperCase();
+                    document.getElementById('current-table').textContent = currentTable;
+                    sessionStorage.setItem('currentTable', currentTable);
+                } else {
+                    showError('Numéro de table invalide');
+                    currentTable = 'ERREUR';
+                }
+            } else {
+                const savedTable = sessionStorage.getItem('currentTable');
+                if (savedTable) {
+                    currentTable = savedTable;
+                    document.getElementById('current-table').textContent = savedTable;
+                } else {
+                    // Demo mode
+                    currentTable = 'A01';
+                    document.getElementById('current-table').textContent = currentTable;
+                    sessionStorage.setItem('currentTable', currentTable);
+                }
+            }
+        }
+
+        function initializeEvents() {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchCategory(this.dataset.category);
+                });
+            });
+
+            document.getElementById('cartModal').addEventListener('click', function(e) {
+                if (e.target === this) toggleCart();
+            });
+
+            document.getElementById('confirmationModal').addEventListener('click', function(e) {
+                if (e.target === this) closeConfirmation();
+            });
+        }
+
+        function switchCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) btn.classList.add('active');
+            });
+
+            document.querySelectorAll('.menu-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById(category);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function addToCart(id, name, price) {
+            if (!currentTable || currentTable === 'ERREUR') {
+                showError('Erreur: Veuillez scanner un QR code valide');
+                return;
+            }
+
+            const sanitizedName = sanitizeInput(name);
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: sanitizedName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            updateCartDisplay();
+            showNotification('"' + sanitizedName + '" ajouté au panier');
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const totalAmount = document.getElementById('totalAmount');
+            const confirmBtn = document.getElementById('confirmBtn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Votre panier est vide</p>';
+                confirmBtn.disabled = true;
+            } else {
+                let html = '';
+                cart.forEach(item => {
+                    const subtotal = item.price * item.quantity;
+                    html += '<div class="cart-item">';
+                    html += '<div class="cart-item-header">';
+                    html += '<span class="cart-item-name">' + escapeHtml(item.name) + '</span>';
+                    html += '<button class="remove-item" onclick="removeFromCart(\'' + item.id + '\')">×</button>';
+                    html += '</div>';
+                    html += '<div class="cart-item-price">' + formatPrice(subtotal) + '</div>';
+                    html += '<div class="quantity-controls">';
+                    html += '<button class="qty-btn" onclick="updateQuantity(\'' + item.id + '\', -1)">−</button>';
+                    html += '<span class="quantity">' + item.quantity + '</span>';
+                    html += '<button class="qty-btn" onclick="updateQuantity(\'' + item.id + '\', 1)">+</button>';
+                    html += '</div></div>';
+                });
+                cartItems.innerHTML = html;
+                confirmBtn.disabled = false;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalAmount.textContent = formatPrice(total);
+        }
+
+        function formatPrice(amount) {
+            return amount.toLocaleString('fr-FR') + ' FCFA';
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) removeFromCart(id);
+                else updateCartDisplay();
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartDisplay();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('show');
+        }
+
+        function confirmOrder() {
+            if (cart.length === 0) {
+                showError('Votre panier est vide');
+                return;
+            }
+
+            if (!currentTable || currentTable === 'ERREUR') {
+                showError('Erreur: Table non identifiée');
+                return;
+            }
+
+            orderCounter++;
+            const orderNumber = 'CMD-' + currentTable + '-' + orderCounter;
+
+            const orderData = {
+                table: currentTable,
+                orderNumber: orderNumber,
+                items: cart.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity
+                })),
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                notes: sanitizeInput(document.getElementById('notes').value),
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            console.log('Commande envoyée:', orderData);
+            saveOrderLocally(orderData);
+
+            document.getElementById('confirmTable').textContent = currentTable;
+            document.getElementById('orderNumber').textContent = orderNumber;
+            document.getElementById('confirmationModal').classList.add('show');
+
+            cart = [];
+            updateCartDisplay();
+            document.getElementById('notes').value = '';
+            toggleCart();
+        }
+
+        function saveOrderLocally(orderData) {
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+
+        function closeConfirmation() {
+            document.getElementById('confirmationModal').classList.remove('show');
+        }
+
+        function sanitizeInput(input) {
+            if (typeof input !== 'string') return '';
+            const div = document.createElement('div');
+            div.textContent = input;
+            return div.innerHTML;
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = 'position:fixed;top:25px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#28a745,#1e7e34);color:white;padding:16px 32px;border-radius:30px;box-shadow:0 8px 25px rgba(40,167,69,0.4);z-index:5000;font-weight:600;animation:slideDown 0.4s ease;border:1px solid rgba(255,255,255,0.2);letter-spacing:0.5px;';
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.4s ease forwards';
+                setTimeout(() => notification.remove(), 400);
+            }, 2500);
+        }
+
+        function showError(message) {
+            const notification = document.createElement('div');
+            notification.textContent = '⚠️ ' + message;
+            notification.style.cssText = 'position:fixed;top:25px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#dc3545,#a71d2a);color:white;padding:16px 32px;border-radius:30px;box-shadow:0 8px 25px rgba(220,53,69,0.4);z-index:5000;font-weight:600;animation:slideDown 0.4s ease;border:1px solid rgba(255,255,255,0.2);';
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.4s ease forwards';
+                setTimeout(() => notification.remove(), 400);
+            }, 3000);
+        }
+
+        // Animations
+        const style = document.createElement('style');
+        style.textContent = '@keyframes slideDown { from { transform: translateX(-50%) translateY(-100%); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } } @keyframes slideUp { from { transform: translateX(-50%) translateY(0); opacity: 1; } to { transform: translateX(-50%) translateY(-100%); opacity: 0; } }';
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
